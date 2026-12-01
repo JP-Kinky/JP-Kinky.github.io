@@ -13,41 +13,115 @@
   main { max-width: 720px; margin: 0 auto; }
   h1 { font-size: 26px; margin: 0 0 6px; }
   h2 { font-size: 18px; margin: 26px 0 6px; }
+  h3 { font-size: 15px; margin: 16px 0 4px; }
   .muted { color: var(--muted); }
-  a { color: var(--akzent); }
+  .karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 14px 20px; margin: 14px 0; }
+  a { color: var(--akzent); overflow-wrap: anywhere; }
   li { margin: 4px 0; }
 </style>
 </head>
 <body>
 <main>
   <h1>Datenschutzerklärung</h1>
-  <p class="muted">Kalender-Statistik für Windows und Android · Stand: 7. November 2026</p>
+  <p class="muted">Kalender-Statistik für Windows und Android · Stand: 30.11.2026</p>
+
+  <div class="karte">
+    <p><b>Kurz gesagt:</b> Die App wertet den eigenen Google-Kalender aus und speichert alles auf dem eigenen Gerät und im eigenen Google-Konto. Es gibt keinen Server des Projekts. Die App sendet nichts an den Entwickler und nichts an andere Dritte, enthält keine Werbung, keine Analyse- oder Tracking-Dienste und keinen KI-Dienst im Internet. Verbindungen ins Internet gibt es nur zu Google (Kalender, Anmeldung und, wenn eingeschaltet, Abgleich) und sonst nur auf ausdrücklichen Wunsch, zum Beispiel beim Laden der Bild-KI.</p>
+  </div>
 
   <h2>Wer die App nutzt</h2>
-  <p>Kalender-Statistik ist ein privates Projekt für den eigenen Gebrauch. Es wird nicht öffentlich vertrieben.</p>
+  <p>Kalender-Statistik ist ein privates Projekt für den eigenen Gebrauch. Es wird nicht verkauft, nicht öffentlich vertrieben und nicht im Play Store angeboten.</p>
 
   <h2>Welche Daten die App verwendet</h2>
   <ul>
-    <li><b>Google-Kalender:</b> Nach der Anmeldung liest die App Termine (Titel, Beginn, Ende, Farbe, Kalender) des angemeldeten Google-Kontos, um sie auszuwerten.</li>
-    <li><b>Schreiben in den Kalender:</b> Die App trägt nur dann Termine ein, ändert oder löscht sie, wenn das vorher in der App ausdrücklich bestätigt wurde.</li>
-    <li><b>Eigene Einträge:</b> Einstellungen, Projekte, Finanzen, Wettschulden und Notizen, die in der App angelegt werden.</li>
+    <li><b>Google-Kalender:</b> Nach der Anmeldung liest die App die Kalender und Termine des angemeldeten Google-Kontos (zum Beispiel Titel, Beginn, Ende, Ort, Beschreibung, Farbe und Kalender), um sie auszuwerten. Gelesen wird beim Start, auf Knopfdruck und, wenn die Live-Aktualisierung eingeschaltet ist, am PC einmal pro Minute, solange die App offen ist. Am Handy läuft das nur, solange die App im Vordergrund ist; im Hintergrund liest sie nichts. Eine Kopie der Termine liegt als Zwischenspeicher auf dem Gerät und wird bei jedem Laden ersetzt.</li>
+    <li><b>Schreiben in den Kalender:</b> Die App trägt nur dann Termine ein, ändert oder löscht sie, wenn das vorher in der App ausdrücklich bestätigt wurde. Das gilt zum Beispiel für eigene Termine, vorgeschlagene Erholungsblöcke, den Zeitplan eines Projekts und »Auch in Google speichern« beim Event-Plan (dann steht der Plan in der Beschreibung des Termins).</li>
+    <li><b>Eigene Einträge:</b> Einstellungen (mit Kategorien sowie Namen von Personen und Orten), Projekte, Finanzen (Haushaltsbuch, Schulden und Wettschulden mit Namen und Beträgen), Notizen und Event-Pläne, die in der App angelegt werden. Zu Personen kann man in den Einstellungen eine Telefonnummer für WhatsApp hinterlegen.</li>
+    <li><b>Aussehen und Layout:</b> Was man in der App einstellt, zum Beispiel Design und Farben, Startseite, Zeitraum und Kalenderansicht beim Start und die erste sichtbare Stunde. Dazu merkt sich jedes Gerät selbst die zuletzt gezeigte Ansicht und am PC Fenstergröße und Zoom. Das Layout gilt nur für das eigene Gerät.</li>
+    <li><b>Bilder (nur PC):</b> Bilder, die man im Reiter »Bilder« selbst öffnet oder mit der Bild-KI erzeugt, und die Einstellungen dazu.</li>
   </ul>
 
-  <h2>Abgleich zwischen PC und Handy</h2>
-  <p>Wenn der Abgleich in der App eingeschaltet wird (das fragt die App vorher), legt sie die eigenen Einträge (Einstellungen, Event-Pläne, Finanzen, Wettschulden, Projekte und Notizen) in einem versteckten App-Ordner im Google Drive des angemeldeten Kontos ab. Diesen Ordner kann nur Kalender-Statistik lesen und schreiben, andere Dateien in Google Drive sieht die App nicht (Berechtigung »drive.appdata«). Er dient nur dazu, PC und Handy auf denselben Stand zu bringen. Der Abgleich lässt sich in den Einstellungen jederzeit ausschalten.</p>
-
   <h2>Wo die Daten liegen</h2>
-  <p>Alle Daten bleiben auf dem eigenen Gerät (PC oder Handy) und im eigenen Google-Konto (Kalender und, bei eingeschaltetem Abgleich, der versteckte App-Ordner in Google Drive). Es gibt keinen Server des Projekts. Die App sendet keine Daten an Dritte, enthält keine Werbung und keine Analyse- oder Tracking-Dienste.</p>
-  <p>Für den Zugriff auf den Kalender verbindet sich die App ausschließlich mit Google. Dafür gelten zusätzlich die <a href="https://policies.google.com/privacy?hl=de">Datenschutzbestimmungen von Google</a>.</p>
+  <ul>
+    <li><b>PC:</b> im eigenen Windows-Benutzerordner (Datenordner <code>%APPDATA%\KalenderStatistik</code>, dazu <code>%LOCALAPPDATA%\KalenderStatistik</code> für die Google-Keep-Ansicht, die Bilder und eine technische Datei, die den Programmstart beschleunigt). Ausdrucke von Event-Plänen (Rider) landen kurz im Temp-Ordner von Windows und werden beim nächsten Start gelöscht.</li>
+    <li><b>Handy:</b> im privaten Speicher der App, den andere Apps nicht lesen können. Android sichert diese Daten nicht in die Cloud und überträgt sie nicht auf ein neues Gerät. Bildschirmfotos der App sind gesperrt.</li>
+    <li><b>Google-Konto:</b> die Termine im eigenen Google-Kalender und, nur bei eingeschaltetem Abgleich, der versteckte App-Ordner in Google Drive (siehe unten).</li>
+  </ul>
+  <p>Zugangsdaten werden verschlüsselt abgelegt: am PC mit dem Windows-Datenschutz nur für das eigene Benutzerkonto, am Handy im Android-Schlüsselspeicher bzw. in den Google-Play-Diensten. Die übrigen Daten liegen unverschlüsselt im geschützten Benutzerordner bzw. App-Speicher.</p>
 
   <h2>Anmeldung</h2>
-  <p>Die Anmeldung läuft über Google. Die App speichert dabei kein Google-Passwort. Auf Android erhält die App den Zugriff über die Google-Play-Dienste des Geräts; unter Windows wird die Anmeldung verschlüsselt für das eigene Benutzerkonto abgelegt.</p>
+  <p>Die Anmeldung läuft über Google. Die App sieht und speichert kein Google-Passwort. Am PC öffnet sich dafür der normale Browser; der Zugangsschlüssel (Token) wird danach verschlüsselt für das eigene Windows-Benutzerkonto gespeichert. Auf Android erhält die App den Zugriff über die Google-Play-Dienste des Geräts und speichert selbst kein dauerhaftes Anmelde-Token.</p>
+  <p>Bei einer neuen Anmeldung fragt die App nur nach dem Kalender. Den Zugriff auf den versteckten App-Ordner in Google Drive erbittet sie erst, wenn der Abgleich eingeschaltet wird.</p>
+
+  <h2>Abgleich zwischen PC und Handy</h2>
+  <p>Wenn der Abgleich in der App eingeschaltet wird (das fragt die App vorher, auf jedem Gerät einmal), legt sie die eigenen Einträge (Einstellungen samt Namen und hinterlegten Telefonnummern, Event-Pläne, Finanzen samt Wettschulden, Projekte und Notizen) in einem versteckten App-Ordner im Google Drive des angemeldeten Kontos ab. Diesen Ordner kann nur diese App lesen und schreiben, andere Dateien in Google Drive sieht die App nicht (Berechtigung »drive.appdata«). Er dient nur dazu, PC und Handy auf denselben Stand zu bringen. Nach dem Einschalten gleicht die App ohne weitere Rückfrage ab, solange sie offen ist; das Handy stößt dazu auch einmal an, wenn man die App verlässt.</p>
+  <ul>
+    <li><b>Gerätedatei:</b> Jedes Gerät legt dort zusätzlich eine kleine Datei mit seinem Gerätenamen (am PC der Name des Computers, wie er in Windows eingestellt ist, am Handy einfach »Handy«), der Art und Version der App und der Zeit des letzten Abgleichs ab. So sieht das andere Gerät, wer mitmacht und ob seine Version passt.</li>
+    <li><b>Nie im Abgleich:</b> Google-Anmeldung, Zwischenspeicher der Termine, Fehlerprotokoll, Bilder, die Schlüssel der Bild-KI, Layout und Hell/Dunkel-Wahl des Geräts sowie der Verlauf der Notizen.</li>
+    <li><b>Kopplungscode:</b> Die Geräte lassen sich mit einem gemeinsamen Kopplungscode verbinden, der einmal am anderen Gerät eingetippt wird. Damit unterschreibt jedes Gerät seine Dateien im App-Ordner, und es nimmt nur Dateien an, die mit demselben Code unterschrieben sind. Der Code liegt verschlüsselt auf dem Gerät (PC: Windows-Datenschutz, Handy: Android-Schlüsselspeicher) und wird nie hochgeladen. Er verschlüsselt die Dateien im App-Ordner nicht; sie sind wie alle Daten im Google-Konto durch Google geschützt.</li>
+    <li><b>Zwischenstände:</b> Für den Abgleich hält jedes Gerät lokal Vergleichsstände, einen Verlauf und Konfliktkopien. Konfliktkopien in Google Drive und Löschvermerke werden nach 180 Tagen entfernt, ältere Stände des Verlaufs nach und nach ausgedünnt. Konfliktkopien auf dem Gerät bleiben, bis man sie selbst löscht.</li>
+  </ul>
+  <p>Der Abgleich lässt sich in den Einstellungen jederzeit ausschalten. Mit »Gerät entfernen« bzw. »Alles löschen« werden die Abgleich-Dateien eines Geräts aus Google Drive gelöscht.</p>
+
+  <h2>Google Keep</h2>
+  <p>Google bietet für private Konten keine Schnittstelle zu Google Keep an. Die App liest deshalb keine Keep-Notizen aus und speichert keine:</p>
+  <ul>
+    <li><b>PC:</b> Im Reiter »Notizen« zeigt die App die normale Webseite keep.google.com in einer abgeschotteten Browseransicht. Dafür nutzt sie Microsoft Edge WebView2, einen Baustein von Microsoft, der in Windows enthalten ist oder über die Seite von Microsoft nachinstalliert werden kann. Die Ansicht öffnet nur Adressen von Google; fremde Links gehen in den normalen Browser. Die Anmeldung bei Keep geschieht direkt bei Google; Anmeldung, Cookies und Zwischenspeicher dieser Ansicht liegen in einem eigenen Profilordner auf dem PC. »Von Google Keep abmelden« löscht sie; beim Deinstallieren werden sie immer gelöscht. Für WebView2 gelten zusätzlich die <a href="https://privacy.microsoft.com/de-de/privacystatement">Datenschutzbestimmungen von Microsoft</a>.</li>
+    <li><b>Handy:</b> Der Knopf »Google Keep öffnen« startet die Keep-App von Google oder, wenn sie fehlt, keep.google.com im Browser.</li>
+  </ul>
+
+  <h2>Bild-KI und Zusatzmodule (nur PC)</h2>
+  <p>Die Bild-KI im Reiter »Bilder« arbeitet vollständig auf dem eigenen PC. Bilder werden dafür nicht ins Internet hochgeladen; die App spricht nur mit einem Bild-Dienst auf demselben Rechner.</p>
+  <p>Die App startet das Bild-Programm im Offline-Modus und so, dass nur der eigene Rechner es erreichen kann. Um das passende Paket vorzuschlagen, liest die App aus, welche Grafikkarte der PC hat; das bleibt auf dem PC.</p>
+  <p>Damit die Bild-KI läuft, müssen einmal Programme und KI-Modelle heruntergeladen werden, in einen Ordner, den man selbst auswählt. Das passiert <b>nur auf ausdrücklichen Wunsch</b>: Die App zeigt vorher, was sie lädt (Name, Größe, Lizenz, Herkunft), und lädt erst nach Zustimmung und Klick. Geladen wird nur aus einer festen Liste mit festen Prüfsummen und nur verschlüsselt (HTTPS):</p>
+  <ul>
+    <li><b>Hugging Face</b> (huggingface.co und dessen Auslieferungs-Rechner): KI-Modelle für die Bild-KI.</li>
+    <li><b>GitHub</b> (github.com und dessen Auslieferungs-Rechner): das Bild-Programm ComfyUI und weitere Zusatzmodule.</li>
+    <li><b>Microsoft</b> (aka.ms, microsoft.com): die Laufzeit »Microsoft Visual C++ Redistributable«, falls Windows sie für die Bild-KI braucht. Die App prüft die Signatur von Microsoft und startet das Paket sichtbar; Windows fragt dann noch einmal selbst.</li>
+  </ul>
+  <p>Bei jedem Download sehen die jeweiligen Anbieter, wie bei jedem Aufruf einer Webseite, die IP-Adresse und welche Datei geladen wird. Sonst sendet die App dabei nichts. Manche Modelle gibt ein Hersteller nur nach Anmeldung bei Hugging Face heraus. Dafür kann man einen eigenen Zugangsschlüssel von Hugging Face eintragen; die App speichert ihn verschlüsselt nur für das eigene Windows-Benutzerkonto und schickt ihn ausschließlich an huggingface.co. Links zu Lizenzbedingungen (zum Beispiel bei GitHub oder Google) öffnen sich nur auf Klick im normalen Browser.</p>
+  <p>Es gelten zusätzlich die Datenschutzbestimmungen von <a href="https://huggingface.co/privacy">Hugging Face</a>, <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> und <a href="https://privacy.microsoft.com/de-de/privacystatement">Microsoft</a>.</p>
+
+  <h2>Was sich nur auf Antippen oder Klick öffnet</h2>
+  <ul>
+    <li><b>WhatsApp:</b> Im Bereich »Leute« öffnet ein Knopf WhatsApp über einen Link (wa.me) mit der hinterlegten Telefonnummer und einem vorgeschlagenen Text. Dabei erhält WhatsApp (Meta) die Nummer und den Text. Gesendet wird nichts automatisch; senden tut man in WhatsApp selbst. Es gelten die <a href="https://www.whatsapp.com/legal/privacy-policy-eea">Datenschutzbestimmungen von WhatsApp</a>.</li>
+    <li><b>Links in Notizen:</b> Web-Adressen, die man selbst in Notizen einträgt, öffnen sich auf Klick im normalen Browser.</li>
+    <li><b>Startseite und Datenschutzerklärung:</b> Die Seiten unter jp-kinky.github.io liegen bei GitHub (GitHub Pages) und öffnen sich im Browser. Beim Aufruf sieht GitHub die IP-Adresse; die App selbst schickt dabei nichts mit.</li>
+  </ul>
+
+  <h2>Teilen, Export und Sicherung</h2>
+  <ul>
+    <li><b>Teilen (Handy):</b> Notizen, Einstellungen, Konflikte, Tech-Rider von Event-Plänen, das Fehlerprotokoll und der Datenexport lassen sich über das Teilen-Menü von Android weitergeben. Sie gehen an die App, die man dort selbst auswählt; erst diese App schickt etwas weg. Die Kopien zum Teilen löscht die App nach 10 Minuten bzw. nach einem Tag.</li>
+    <li><b>Export:</b> Am Handy erstellt »Alle meine Daten exportieren« eine ZIP-Datei mit Einstellungen, Finanzen, Projekten, Notizen und Event-Plänen in einem offenen Format (JSON). Am PC ist eine Sicherung ohne Passwort zugleich dieser Export.</li>
+    <li><b>Sicherung:</b> Die App kann die eigenen Daten als Sicherungspaket in einen selbst gewählten Ordner (zum Beispiel einen USB-Stick) speichern. Mit Passwort ist das Paket verschlüsselt (AES-256); das Passwort speichert die App nicht. Ohne Passwort ist es eine normale ZIP-Datei. Darin stecken auch die Einstellungen des Reiters »Bilder«, aber nicht die Bilder selbst. Am PC geht das auf Wunsch automatisch, höchstens einmal am Tag; diese automatischen Sicherungen haben kein Passwort, sind also normale ZIP-Dateien. Von automatischen Sicherungen bleiben einige tägliche, 4 wöchentliche und 12 monatliche Stände. Nie in einer Sicherung: Google-Anmeldung, Zwischenspeicher der Termine, Schlüssel der Bild-KI, Kopplungscode und Fehlerprotokoll. Vor einer Wiederherstellung legt die App eine Kopie des bisherigen Stands an (die letzten 5 bleiben).</li>
+  </ul>
+
+  <h2>Fehlerprotokoll</h2>
+  <p>Damit Fehler sich beheben lassen, schreibt die App ein Fehlerprotokoll auf das Gerät. Darin schwärzt sie E-Mail-Adressen, Geldbeträge, Telefonnummern und die Texte, die sie dort in Anführungszeichen setzt (zum Beispiel Termintitel und Namen). Das Protokoll ist auf etwa 1 MB begrenzt (plus eine ältere Fassung); am PC werden Einträge nach 90 Tagen gelöscht. Es wird nie automatisch verschickt, nur wenn man es selbst teilt.</p>
+  <p>Am Handy schreibt die App außerdem kurze Hinweise in das Systemprotokoll von Android. Das bleibt auf dem Handy; Termintitel stehen dort nicht.</p>
+
+  <h2>Was die App nicht tut</h2>
+  <ul>
+    <li>keine Daten an den Entwickler oder an andere Dritte senden, keinen eigenen Server betreiben,</li>
+    <li>keine Werbung, keine Analyse- oder Tracking-Dienste, keine Absturzberichte ins Internet,</li>
+    <li>keinen KI-Dienst im Internet nutzen, Daten nicht verkaufen.</li>
+  </ul>
+  <p>Für den Zugriff auf Kalender und Drive verbindet sich die App ausschließlich mit Google. Dafür gelten zusätzlich die <a href="https://policies.google.com/privacy?hl=de">Datenschutzbestimmungen von Google</a>.</p>
 
   <h2>Verwendung von Google-Nutzerdaten</h2>
-  <p>Die Nutzung von Daten, die über Google-APIs empfangen werden, hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use). Kalenderdaten werden nur für die Auswertungen in der App verwendet, nicht weitergegeben und nicht zum Trainieren von KI-Modellen genutzt.</p>
+  <p>Die Nutzung von Daten, die über Google-APIs empfangen werden, hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use). Kalenderdaten werden nur für die Auswertungen und Funktionen in der App verwendet, nicht weitergegeben, nicht für Werbung genutzt und nicht zum Trainieren von KI-Modellen verwendet; auch die Bild-KI bekommt sie nicht. Der versteckte Drive-App-Ordner dient nur dem Abgleich zwischen den eigenen Geräten.</p>
 
-  <h2>Löschen</h2>
-  <p>Der Zugriff (Kalender und Drive-App-Ordner) lässt sich jederzeit unter <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> widerrufen. Mit dem Deinstallieren der App werden ihre Daten auf dem Gerät gelöscht.</p>
+  <h2>Löschen und Kontrolle</h2>
+  <ul>
+    <li><b>Google-Zugriff widerrufen:</b> Der Zugriff (Kalender und Drive-App-Ordner) lässt sich jederzeit unter <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> widerrufen. Das gilt dann für PC und Handy.</li>
+    <li><b>Abgleich:</b> in den Einstellungen ausschalten; »Gerät entfernen« löscht die Abgleich-Dateien eines Geräts aus Google Drive.</li>
+    <li><b>Handy:</b> Einstellungen → »Datenschutz« zeigt alle Verbindungen und hat die Knöpfe »Alle meine Daten exportieren« und »Alles löschen«. »Alles löschen« leert die App auf dem Handy und entfernt die Abgleich-Dateien dieses Handys aus Google Drive. Beim Deinstallieren der App löscht Android ihre Daten auf dem Handy.</li>
+    <li><b>PC:</b> Beim Deinstallieren kann man mit dem Haken »Auch meine Daten löschen« alle eigenen Daten auf dem PC entfernen; ohne Haken bleiben sie für eine spätere Installation erhalten. Die Anmeldung bei Google Keep wird immer gelöscht. Die Bild-KI samt Modellen lässt sich mit einem eigenen Haken entfernen; selbst erzeugte Bilder bleiben dabei erhalten.</li>
+    <li><b>Google-Kalender:</b> Termine im eigenen Kalender bleiben bei allen diesen Schritten unberührt.</li>
+  </ul>
+
+  <h2>Änderungen dieser Erklärung</h2>
+  <p>Kommt eine neue Verbindung oder eine neue Art der Datennutzung dazu, wird diese Erklärung vorher angepasst und ihr Stand oben geändert.</p>
 
   <h2>Kontakt</h2>
   <p>Über das GitHub-Profil <a href="https://github.com/JP-Kinky">JP-Kinky</a>.</p>
